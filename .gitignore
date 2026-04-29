@@ -85,3 +85,4 @@ firebase-debug.log
 
 # IDE config
 .editorconfig
+.vercel
