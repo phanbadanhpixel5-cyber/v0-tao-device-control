@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../providers/weather_provider.dart';
+import '../../l10n/app_localizations.dart';
 
 class WeatherWidget extends StatelessWidget {
   final dynamic weather;
@@ -69,22 +70,26 @@ class WeatherWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _buildWeatherInfo(
-                'Temperature',
+                context,
+                AppLocalizations.of(context).weatherTemperature,
                 '${weather.temperature.toStringAsFixed(1)}°C',
                 Icons.thermometer,
               ),
               _buildWeatherInfo(
-                'Feels Like',
+                context,
+                'Cảm Giác',
                 '${weather.feelsLike.toStringAsFixed(1)}°C',
                 Icons.trending_down,
               ),
               _buildWeatherInfo(
-                'Humidity',
+                context,
+                AppLocalizations.of(context).weatherHumidity,
                 '${weather.humidity}%',
                 Icons.water_drop,
               ),
               _buildWeatherInfo(
-                'Wind Speed',
+                context,
+                AppLocalizations.of(context).weatherWindSpeed,
                 '${weather.windSpeed.toStringAsFixed(1)} m/s',
                 Icons.air,
               ),
@@ -103,7 +108,7 @@ class WeatherWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildWeatherInfo(String label, String value, IconData icon) {
+  Widget _buildWeatherInfo(BuildContext context, String label, String value, IconData icon) {
     return Expanded(
       child: Column(
         children: [

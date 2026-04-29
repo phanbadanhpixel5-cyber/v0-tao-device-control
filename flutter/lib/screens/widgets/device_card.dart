@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 class DeviceCard extends StatelessWidget {
   final dynamic device;
@@ -93,7 +94,9 @@ class DeviceCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                device.state ? 'ON' : 'OFF',
+                device.state 
+                  ? AppLocalizations.of(context).deviceOn
+                  : AppLocalizations.of(context).deviceOff,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,

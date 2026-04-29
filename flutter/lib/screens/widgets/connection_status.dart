@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/device_provider.dart';
+import '../../l10n/app_localizations.dart';
 
 class ConnectionStatus extends StatelessWidget {
   const ConnectionStatus({Key? key}) : super(key: key);
@@ -37,9 +38,9 @@ class ConnectionStatus extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'System Status',
-                      style: TextStyle(
+                    Text(
+                      'Trạng Thái Hệ Thống',
+                      style: const TextStyle(
                         fontSize: 14,
                         color: Color(0xFF9CA3AF),
                       ),

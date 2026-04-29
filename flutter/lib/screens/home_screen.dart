@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/device_provider.dart';
 import '../providers/weather_provider.dart';
+import '../l10n/app_localizations.dart';
 import 'widgets/device_card.dart';
 import 'widgets/weather_widget.dart';
 import 'widgets/connection_status.dart';
@@ -20,9 +21,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'TAO Device Controller',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context).appTitle,
+          style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),
@@ -86,18 +87,18 @@ class _HomeScreenState extends State<HomeScreen> {
             _selectedIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home),
+            label: AppLocalizations.of(context).navHome,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.schedule),
-            label: 'Schedule',
+            icon: const Icon(Icons.schedule),
+            label: AppLocalizations.of(context).navSchedule,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
+            icon: const Icon(Icons.settings),
+            label: AppLocalizations.of(context).navSettings,
           ),
         ],
       ),
@@ -152,9 +153,9 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(height: 24),
                 
                 // Devices Section
-                const Text(
-                  'Devices',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context).devicesTitle,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -171,10 +172,10 @@ class _HomeTabState extends State<HomeTab> {
                         color: const Color(0xFF374151),
                       ),
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Text(
-                        'No devices connected',
-                        style: TextStyle(
+                        AppLocalizations.of(context).devicesEmpty,
+                        style: const TextStyle(
                           color: Color(0xFF9CA3AF),
                         ),
                       ),
@@ -225,9 +226,9 @@ class ScheduleTab extends StatelessWidget {
             color: const Color(0xFF374151),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Scheduling Coming Soon',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context).scheduleComingSoon,
+            style: const TextStyle(
               fontSize: 18,
               color: Color(0xFF9CA3AF),
             ),
@@ -253,9 +254,9 @@ class SettingsTab extends StatelessWidget {
             color: const Color(0xFF374151),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Settings Coming Soon',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context).settingsComingSoon,
+            style: const TextStyle(
               fontSize: 18,
               color: Color(0xFF9CA3AF),
             ),
